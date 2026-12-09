@@ -1,0 +1,475 @@
+/* ==========================================================================
+   Frutiger Aero + Meadow themes (rebuilt)
+   Colour tokens, wallpapers and gloss/glass treatments are adapted from frutiger-js
+   (MIT License, Copyright (c) 2026 Biagio Scaglia):
+     packages/core/src/themes/aero.css, meadow.css, gloss/gloss.css,
+     components/grass-field.css, backgrounds/backgrounds.css
+   Motion (bubbles, ripples, swaying grass) lives in frutiger/fx.js.
+   ========================================================================== */
+
+/* Decorative layers are hidden unless their theme is active. */
+.aero-flowers,
+.meadow-plants {
+  display: none;
+}
+
+/* ------------------------------------------------------------ Frutiger Aero */
+:root[data-theme="aero"] {
+  --bg: #7dd3fc;
+  --bg-image:
+    radial-gradient(
+      ellipse 70% 35% at 50% 0%,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(224, 242, 254, 0.35) 40%,
+      transparent 70%
+    ),
+    radial-gradient(circle at 20% 80%, rgba(134, 239, 172, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 85%, rgba(56, 189, 248, 0.45) 0%, transparent 60%),
+    linear-gradient(
+      180deg,
+      #0284c7 0%,
+      #38bdf8 30%,
+      #7dd3fc 60%,
+      #bae6fd 85%,
+      #dcfce7 100%
+    );
+  --surface: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(224, 242, 254, 0.65) 100%
+  );
+  --surface-2: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(224, 242, 254, 0.75)
+  );
+  --border: rgba(255, 255, 255, 0.9);
+  --shadow:
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 32px 0 rgba(14, 165, 233, 0.22);
+  --text: #0c2d48;
+  --text-muted: #1e4976;
+  --accent: #0284c7;
+  --accent-ink: #ffffff;
+  --stat: #0369a1;
+  --positive: #15803d;
+  --focus: #fde047;
+  --nav-bg: linear-gradient(
+    180deg,
+    #bae6fd 0%,
+    #38bdf8 46%,
+    #0284c7 50%,
+    #0ea5e9 100%
+  );
+  --active-bg: linear-gradient(180deg, #075985, #0369a1);
+  --active-text: #ffffff;
+  --hover: rgba(255, 255, 255, 0.25);
+  --btn-bg: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e0f2fe 50%,
+    #bae6fd 52%,
+    #f0f9ff 100%
+  );
+  --btn-text: #0c2d48;
+  --btn-border: #0369a1;
+  --btn-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 6px rgba(3, 105, 161, 0.25);
+  --btn-primary-bg: linear-gradient(
+    180deg,
+    #7dd3fc 0%,
+    #0284c7 48%,
+    #0369a1 52%,
+    #0ea5e9 100%
+  );
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: #075985;
+  --radius-btn: 10px;
+  --track: rgba(2, 132, 199, 0.22);
+  --thumb: radial-gradient(
+    circle at 35% 30%,
+    #ffffff 0%,
+    #bae6fd 42%,
+    #0284c7 100%
+  );
+  --thumb-shadow: 0 2px 6px rgba(2, 132, 199, 0.4);
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --grid: rgba(12, 74, 110, 0.12);
+  --axis: rgba(12, 74, 110, 0.45);
+  --point: #0284c7;
+  --point-stroke: #ffffff;
+  --point-off: rgba(120, 160, 190, 0.45);
+  --point-err: #075985;
+  --tag-bg: linear-gradient(180deg, #dcfce7, #86efac);
+  --tag-text: #14532d;
+  --code-bg: linear-gradient(180deg, #0c4a6e, #082f49);
+  --code-text: #e0f2fe;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --font-body: "Segoe UI", "Frutiger", "Myriad Pro", Calibri, Tahoma, sans-serif;
+  --font-display: "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-mono: Consolas, "Lucida Console", monospace;
+}
+
+:root[data-theme="aero"] .site {
+  position: relative;
+  z-index: 1;
+}
+
+/* Soft sun glare across the top of the sky */
+:root[data-theme="aero"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 60% 28% at 50% -4%,
+    rgba(255, 255, 255, 0.7) 0%,
+    transparent 70%
+  );
+}
+
+:root[data-theme="aero"] h1,
+:root[data-theme="aero"] h2 {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Glass panels */
+:root[data-theme="aero"] .card {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background:
+    radial-gradient(circle 70px at 93% 4%, rgba(255, 255, 255, 0.85), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 45%),
+    var(--surface);
+  border-radius: 14px;
+}
+
+/* Card title bars: blue Aero gloss */
+:root[data-theme="aero"] .card > .card-heading:first-child {
+  margin: -1.2rem -1.3rem 1rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 14px 14px 0 0;
+  border-bottom: 1px solid #075985;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.05) 48%, transparent 52%),
+    linear-gradient(180deg, #38bdf8, #0ea5e9 45%, #0284c7 55%, #0369a1);
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-shadow: 0 1px 1px rgba(7, 89, 133, 0.6);
+}
+
+/* Header: glossy sky bar */
+:root[data-theme="aero"] .header {
+  border-bottom: 1px solid #075985;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.55),
+    0 2px 8px rgba(7, 89, 133, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+:root[data-theme="aero"] .header .nav-link {
+  color: #f0f9ff;
+  text-shadow: 0 1px 1px rgba(7, 89, 133, 0.6);
+}
+:root[data-theme="aero"] .header .nav-link:hover {
+  color: #fff;
+  background: var(--hover);
+}
+:root[data-theme="aero"] .header .nav-link.active {
+  color: #fff;
+  background: var(--active-bg);
+  box-shadow: inset 0 1px 3px rgba(7, 89, 133, 0.5);
+}
+:root[data-theme="aero"] .theme-picker {
+  color: #f0f9ff;
+}
+
+/* Brand: green gloss pill, like a leaf/orb */
+:root[data-theme="aero"] .brand {
+  margin-left: -1.25rem;
+  padding: 0.4rem 1.2rem 0.4rem 1.4rem;
+  border-radius: 0 18px 18px 0;
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(20, 83, 45, 0.6);
+  background: linear-gradient(
+    180deg,
+    #bbf7d0,
+    #4ade80 46%,
+    #16a34a 54%,
+    #22c55e
+  );
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.7),
+    0 1px 4px rgba(20, 83, 45, 0.4);
+}
+
+/* Buttons: gloss highlight on the top half */
+:root[data-theme="aero"] .btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
+}
+:root[data-theme="aero"] .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.05));
+  pointer-events: none;
+}
+:root[data-theme="aero"] .btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+:root[data-theme="aero"] .stat-value {
+  color: #0369a1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+:root[data-theme="aero"] .footer {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(224, 242, 254, 0.85));
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Grass-and-flowers horizon at the bottom of the page */
+:root[data-theme="aero"] .aero-flowers {
+  position: relative;
+  display: block;
+  height: 150px;
+  margin-top: -10px;
+  background: url(../assets/aero-flowers-B_Th6Dhp.svg) center bottom / cover no-repeat;
+  pointer-events: none;
+}
+:root[data-theme="aero"] .aero-flowers::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background: linear-gradient(180deg, #16a34a66, #15803dcc, #0f172a26);
+  filter: blur(4px);
+}
+
+/* ------------------------------------------------------------------ Meadow */
+:root[data-theme="meadow"] {
+  --bg: #7dd3fc;
+  --bg-image:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(220, 252, 231, 0.4) 45%,
+      transparent 75%
+    ),
+    radial-gradient(circle at 22% 85%, rgba(34, 197, 94, 0.35) 0%, transparent 50%),
+    radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.3) 0%, transparent 55%);
+  --surface: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(209, 250, 229, 0.64) 100%
+  );
+  --surface-2: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(224, 247, 255, 0.75)
+  );
+  --border: rgba(167, 243, 208, 0.9);
+  --shadow:
+    0 12px 30px rgba(14, 116, 144, 0.18),
+    inset 0 1px 0 #ffffff;
+  --text: #064e3b;
+  --text-muted: #166534;
+  --accent: #15803d;
+  --accent-ink: #ffffff;
+  --stat: #0a6cb8;
+  --positive: #16a34a;
+  --focus: #facc15;
+  --nav-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(187, 247, 208, 0.78)
+  );
+  --active-bg: #dcfce7;
+  --active-text: #166534;
+  --hover: rgba(255, 255, 255, 0.7);
+  --btn-bg: linear-gradient(180deg, #ffffff, #f0fdf4 55%, #dcfce7);
+  --btn-text: #064e3b;
+  --btn-border: rgba(22, 163, 74, 0.55);
+  --btn-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 12px rgba(14, 116, 144, 0.2);
+  --btn-primary-bg: linear-gradient(
+    180deg,
+    #4ade80 0%,
+    #16a34a 50%,
+    #15803d 52%,
+    #22c55e 100%
+  );
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: #15803d;
+  --radius-btn: 999px;
+  --track: rgba(12, 45, 72, 0.15);
+  --thumb: #ffffff;
+  --thumb-shadow: 0 2px 6px rgba(14, 116, 144, 0.3);
+  --input-bg: rgba(255, 255, 255, 0.92);
+  --grid: rgba(12, 45, 72, 0.08);
+  --axis: rgba(12, 45, 72, 0.35);
+  --point: #16a34a;
+  --point-stroke: #ffffff;
+  --point-off: rgba(12, 45, 72, 0.25);
+  --point-err: #0e7490;
+  --tag-bg: #dcfce7;
+  --tag-text: #166534;
+  --code-bg: #064e3b;
+  --code-text: #e0f2fe;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font-body: "Segoe UI", "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Segoe UI", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+:root[data-theme="meadow"] body {
+  background-color: var(--bg);
+  background-image:
+    var(--bg-image),
+    url(../assets/meadow-sky-Dm8fMpo2.jpg);
+  background-size: auto, cover;
+  background-position: center, center top;
+  background-repeat: no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+:root[data-theme="meadow"] .card {
+  background: var(--surface);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  border-radius: var(--radius);
+}
+
+:root[data-theme="meadow"] .header {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 10px rgba(14, 116, 144, 0.15);
+}
+
+:root[data-theme="meadow"] .brand {
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(180deg, #86efac, #22c55e 50%, #16a34a 52%, #4ade80);
+  text-shadow: 0 1px 1px rgba(0, 60, 0, 0.35);
+}
+
+:root[data-theme="meadow"] .btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+/* Sunlit grass field, drawn by frutiger/fx.js on top of the meadow photo */
+:root[data-theme="meadow"] .meadow-plants {
+  position: relative;
+  display: block;
+  height: clamp(140px, 18vw, 220px);
+  margin-top: -6px;
+  overflow: hidden;
+  background: url(../assets/meadow-plants-Ds99WiiB.png) center bottom / cover no-repeat;
+  pointer-events: none;
+}
+:root[data-theme="meadow"] .meadow-plants::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 120%,
+    rgba(134, 239, 172, 0.22) 0%,
+    rgba(56, 189, 248, 0.08) 50%,
+    transparent 80%
+  );
+  pointer-events: none;
+}
+:root[data-theme="meadow"] .meadow-plants::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 163, 74, 0.4) 0%,
+    rgba(21, 128, 61, 0.8) 50%,
+    rgba(15, 23, 42, 0.15) 100%
+  );
+  filter: blur(4px);
+  pointer-events: none;
+}
+:root[data-theme="meadow"] .fx-grass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+:root[data-theme="meadow"] .footer {
+  background: rgba(255, 255, 255, 0.65);
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* -------------------------------------------- Shared motion layer (fx.js) */
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ------------------------------------------------ 3D print and judge pages */
+.stl-card {
+  padding: 0.6rem;
+}
+.stl-frame {
+  display: block;
+  width: 100%;
+  height: min(1040px, calc(100vh - 210px));
+  min-height: 760px;
+  border: 0;
+  border-radius: 12px;
+  background: #0b1020;
+}
+@media (max-width: 720px) {
+  .stl-frame {
+    min-height: 900px;
+  }
+}
+
+.judge-signup {
+  max-width: 640px;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.btn-large {
+  padding: 0.8rem 1.4rem;
+  font-size: 1.02rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn::after {
+    transition: none;
+  }
+}
